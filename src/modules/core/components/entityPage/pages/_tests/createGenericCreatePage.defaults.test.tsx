@@ -1,6 +1,6 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
 import type {ComponentType} from "react";
-import {MemoryRouter} from "react-router-dom";
+import {MemoryRouter, Route, Routes, useLocation} from "react-router-dom";
 import {fireEvent, render, screen} from "@testing-library/react";
 
 vi.mock("@coreModule/helpers/hocs/withLanguage.tsx", () => ({
@@ -136,6 +136,27 @@ describe("createGenericCreatePage embedded in a dialog", () => {
         render(<MemoryRouter><Creating embedForm onFinished={onFinished} /></MemoryRouter>);
         fireEvent.click(screen.getByText("cancel"));
         expect(onFinished).toHaveBeenCalledExactlyOnceWith(undefined);
+    });
+});
+
+describe("createGenericCreatePage success path", () => {
+    function Where() {
+        const location = useLocation();
+        return <p data-testid="where">{`${location.pathname}${location.search}`}</p>;
+    }
+
+    it("opens the new record where its next step is when the path is built from its id", () => {
+        const Page = createGenericCreatePage<{title: string}>({...base, successPath: (id) => `/things?open=${id}`});
+        render(
+            <MemoryRouter initialEntries={["/things/create"]}>
+                <Routes>
+                    <Route path="/things/create" element={<Page />} />
+                    <Route path="/things" element={<Where />} />
+                </Routes>
+            </MemoryRouter>,
+        );
+        fireEvent.click(screen.getByText("saved"));
+        expect(screen.getByTestId("where").textContent).toBe("/things?open=new-1");
     });
 });
 

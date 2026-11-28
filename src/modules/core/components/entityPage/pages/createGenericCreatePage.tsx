@@ -41,8 +41,11 @@ type GenericCreatePageConfig<TForm extends FieldValues> = {
     submitIcon?: ReactNode;
     buildExtraTitles?: (params: URLSearchParams) => string[];
 
-    /** Route (or history delta) to go to after success; defaults to `navigate(-1)`. */
-    successPath?: string | number;
+    /**
+     * Route (or history delta) to go to after success; defaults to `navigate(-1)`. A function gets the new record's id,
+     * to open it (`/list?open=<id>`) where its next step is.
+     */
+    successPath?: string | number | ((createdId: string | undefined) => string | number);
     buildFormExtras?: (params: URLSearchParams) => Record<string, unknown>;
     /** Normalize client form values before sending (JSON body or multipart). May be async for pre-upload patterns. */
     mapSubmitPayload?: (data: TForm) => TForm | FormData | Promise<TForm | FormData>;
@@ -132,8 +135,9 @@ export function createGenericCreatePage<TForm extends FieldValues>(config: Gener
             config.afterSuccess?.();
             // An embedding host (dialog) always owns the close; `successPath` only applies to routed pages.
             if (onFinished || config.successPath === undefined) return close(createdIdOf(data));
-            if (typeof config.successPath === "number") navigate(config.successPath);
-            else navigate(config.successPath);
+            const target = typeof config.successPath === "function" ? config.successPath(createdIdOf(data)) : config.successPath;
+            if (typeof target === "number") navigate(target);
+            else navigate(target);
         };
 
         const handleSubmit = async (data: TForm) => {

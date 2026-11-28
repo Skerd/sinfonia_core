@@ -5,6 +5,7 @@ import {
     buildBody,
     buildHeaders,
     buildUrl,
+    formatHttpErrorMessage,
     shouldToastError,
 } from "@coreModule/helpers/general/httpRequestBuilders.ts";
 
@@ -140,5 +141,18 @@ describe("useHttpRequest", () => {
         await act(async () => { vi.advanceTimersByTime(2500); });
         await waitFor(() => expect(result.current.data).toBe("later"));
         expect(apiClientMock).toHaveBeenCalledTimes(3);
+    });
+});
+
+describe("formatHttpErrorMessage", () => {
+    const titled = (title: string) => (key: string): string => (key === "axios.error.title" ? title : "");
+
+    it("joins a short title and the server's reason with a colon", () => {
+        expect(formatHttpErrorMessage({message: "Quote not found"}, titled("Could not save"))).toBe("Could not save: Quote not found");
+    });
+
+    it("follows a title written as a sentence with the reason, never with '.:'", () => {
+        expect(formatHttpErrorMessage({message: "This quote can no longer be changed."}, titled("Could not save the quote. Try again.")))
+            .toBe("Could not save the quote. Try again. This quote can no longer be changed.");
     });
 });

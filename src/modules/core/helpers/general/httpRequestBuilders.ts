@@ -181,7 +181,9 @@ export const formatHttpErrorMessage = (requestError: Partial<HttpError>, resolve
     if (!serverError) {
         return title;
     }
-    return title ? `${title}: ${serverError}` : serverError;
+    if (!title) return serverError;
+    // A title written as a sentence ("Could not save. Try again.") is followed by the reason, not by a colon.
+    return /[.!?…]$/.test(title.trim()) ? `${title.trim()} ${serverError}` : `${title}: ${serverError}`;
 };
 
 /** Session expiry is handled by AuthenticationProvider's setup screen, so it never gets an error toast. */
