@@ -1,11 +1,12 @@
 import {useRef} from "react";
 import {NavLink, Outlet, useLocation} from "react-router-dom";
+import type {ReactNode} from "react";
 import {cn} from "@coreModule/components/lib/utils.ts";
 import {SlidingIndicator} from "@coreModule/components/ui/sliding-indicator.tsx";
 import {useFadeInOnChange} from "@coreModule/helpers/hooks/useFadeInOnChange.ts";
 import {isAccountTabSwitch} from "../shared/accountArea.ts";
 
-export type AccountNavItem = {to: string; end: boolean; label: string};
+export type AccountNavItem = {to: string; end: boolean; label: ReactNode};
 
 /** Anything but a tab switch (an order opened from the list) is a new page, which the portal layout fades whole. */
 const notATabSwitch = (previous: string, next: string) => !isAccountTabSwitch(previous, next);

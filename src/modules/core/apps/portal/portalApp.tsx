@@ -75,6 +75,10 @@ function PortalRoutes() {
                         <Route path="profile" element={<ErrorBoundary><ProfilePage /></ErrorBoundary>} />
                         <Route path="security" element={<ErrorBoundary><SecurityPage /></ErrorBoundary>} />
                         <Route path="saved" element={<ErrorBoundary><SavedPage /></ErrorBoundary>} />
+                        {/* The listed sections' own account tabs (D210). */}
+                        {sections.flatMap((section) => (section.accountPages ?? []).map((page) => (
+                            <Route key={`${section.section}-${page.path}`} path={page.path} element={<ErrorBoundary><page.Page /></ErrorBoundary>} />
+                        )))}
                     </Route>
                 </Route>
                 <Route element={<GuestOnly />}>

@@ -78,6 +78,11 @@ export type PortalSection = {
     NavAction?: ComponentType;
     /** The signed-in visitor's bookings or orders in this section, on the account page. */
     AccountSection?: ComponentType;
+    /**
+     * The section's own tabs in the account menu (D210), under `/account/<path>` on every host that lists the section:
+     * `Label` renders the tab's name in the module's language, `Page` its content.
+     */
+    accountPages?: readonly PortalAccountPage[];
     /** Pages outside the section's URL space, on every host (see {@link PortalHostPage}). */
     hostPages?: readonly PortalHostPage[];
     /** The business a person may create with this section's module, offered whatever this host lists (D178). */
@@ -89,6 +94,9 @@ export type PortalSection = {
      */
     prefetch?: (target: PortalPrefetchTarget) => void;
 };
+
+/** One tab a section adds to the portal account menu (D210). A fixed segment no core tab uses (`saved`, `profile`, `security`). */
+export type PortalAccountPage = {path: string; Label: ComponentType; Page: ComponentType};
 
 /** A module that offers no section, only pages on every host (see {@link PortalHostPage}). */
 export type PortalHostPagesContribution = {

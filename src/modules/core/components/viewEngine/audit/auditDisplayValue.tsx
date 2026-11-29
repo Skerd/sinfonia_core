@@ -2,6 +2,7 @@ import {createContext, Fragment, useContext, useEffect, useState, type ReactElem
 import type {ResolveLanguageKey} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import SingleFile from "@coreModule/components/viewEngine/widgets/media/singleFile.tsx";
 import {cn} from "@coreModule/components/lib/utils.ts";
+import {DATE_FORMATS, formatDate} from "@coreModule/helpers/general/dateTime.ts";
 import {requestFromApi} from "@coreModule/helpers/apiClient/requestFromApi.ts";
 import type {Media} from "armonia/src/modules/core/types";
 import type {AuditFieldHint} from "@coreModule/components/viewEngine/audit/auditFieldHints.ts";
@@ -336,7 +337,55 @@ function AuditPrimitiveSpan({raw, resolveLanguageKey}: {raw: unknown; resolveLan
             return <AuditMediaStrip resolveLanguageKey={resolveLanguageKey} media={[m]} />;
         }
     }
+    if (Array.isArray(raw) || (raw && typeof raw === "object")) return <AuditStructuredValue raw={raw} />;
     return <span className="break-all font-mono">{formatAuditScalar(raw)}</span>;
+}
+
+const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+
+/** "submittedAt" → "Submitted at": a readable name for a nested key the field has no label for. */
+export function humanizeAuditKey(key: string): string {
+    const words = key.replace(/_/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().trim();
+    return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** One nested value in words: a date as a date, an id shortened, anything deeper as a count. */
+function auditLeaf(value: unknown): string {
+    if (value === null || value === undefined || value === "") return "—";
+    if (typeof value === "string" && ISO_INSTANT.test(value)) return formatDate(value, {format: DATE_FORMATS.mediumDateTime});
+    if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") return String(value);
+    const id = extractMongoId(value);
+    if (id) return shortenIdHint(id);
+    if (Array.isArray(value)) return value.every((item) => typeof item !== "object" || item === null) ? value.map(auditLeaf).join(", ") : `${value.length}`;
+    return formatAuditScalar(value);
+}
+
+/** An embedded record as "Key: value" pairs, never as JSON (TD-F180, D213). */
+function AuditPairs({record}: {record: Record<string, unknown>}) {
+    const entries = Object.entries(record).filter(([key]) => key !== "_id" && key !== "__v");
+    return (
+        <span className="inline-flex flex-wrap gap-x-3 gap-y-0.5">
+            {entries.map(([key, value]) => (
+                <span key={key}><span className="text-muted-foreground">{humanizeAuditKey(key)}:</span> {auditLeaf(value)}</span>
+            ))}
+        </span>
+    );
+}
+
+/** A list of embedded records (a history, answers) as a list, a record as its pairs (TD-F180). */
+function AuditStructuredValue({raw}: {raw: unknown}) {
+    if (Array.isArray(raw)) {
+        if (raw.length === 0) return <span>—</span>;
+        if (raw.every((item) => item === null || typeof item !== "object")) return <span className="break-words">{raw.map(auditLeaf).join(", ")}</span>;
+        return (
+            <ul className="flex list-disc flex-col gap-1 pl-4">
+                {raw.map((item, index) => (
+                    <li key={index}>{item && typeof item === "object" ? <AuditPairs record={item as Record<string, unknown>} /> : auditLeaf(item)}</li>
+                ))}
+            </ul>
+        );
+    }
+    return <AuditPairs record={raw as Record<string, unknown>} />;
 }
 
 function AuditMediaStrip({resolveLanguageKey, media}: {resolveLanguageKey: ResolveLanguageKey; media: Media[]}) {
