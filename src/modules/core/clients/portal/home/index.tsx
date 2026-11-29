@@ -11,7 +11,7 @@ import {Button} from "@coreModule/components/ui/button.tsx";
 import {InputGroup, InputGroupAddon, InputGroupInput} from "@coreModule/components/ui/input-group.tsx";
 import type {PortalSiteCompany} from "armonia/src/modules/core/api/portal/public/portal/portal.dto.ts";
 import {usePortalSite} from "../shared/portalSiteContext.tsx";
-import {searchPlaceholder} from "../shared/searchPlaceholder.ts";
+import {searchPlaceholder, sectionsText} from "../shared/searchPlaceholder.ts";
 import {SectionBaseProvider} from "../shared/sectionBase.tsx";
 import PortalSectionName from "../shared/portalSectionName.tsx";
 import {usePortalLandings} from "../shared/portalLandings.ts";
@@ -334,7 +334,7 @@ function PortalHomePage({resolveLanguageKey}: WithLanguageType) {
                 ) : (
                     <section className="flex flex-col gap-4 pt-6 sm:pt-12">
                         <h1 className="max-w-3xl font-display text-4xl leading-[1.05] font-bold tracking-tight sm:text-6xl">{resolveLanguageKey("title")}</h1>
-                        <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">{resolveLanguageKey("subtitle")}</p>
+                        <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">{sectionsText(resolveLanguageKey, "subtitle", sections, ` ${resolveLanguageKey("subtitleOr")} `) ?? resolveLanguageKey("subtitle")}</p>
                     </section>
                 )}
                 <CatalogSearch cities={site.cities} resolveLanguageKey={resolveLanguageKey} />

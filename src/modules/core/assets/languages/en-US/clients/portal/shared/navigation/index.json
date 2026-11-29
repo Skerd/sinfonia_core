@@ -17,6 +17,15 @@
     "services": "Search services…",
     "properties": "Search homes and projects…"
   },
+  "searchPlaceholderFrame": "Search {items}…",
+  "searchPlaceholderPart": {
+    "shop": "products",
+    "carRental": "cars",
+    "dentalClinic": "treatments",
+    "services": "services",
+    "tasks": "jobs",
+    "properties": "homes"
+  },
   "forBusinesses": "For businesses",
   "explore": "Explore"
 }

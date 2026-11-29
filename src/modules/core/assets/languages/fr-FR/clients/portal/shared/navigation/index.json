@@ -17,6 +17,15 @@
     "services": "Rechercher des services…",
     "properties": "Rechercher des logements et projets…"
   },
+  "searchPlaceholderFrame": "Rechercher {items}…",
+  "searchPlaceholderPart": {
+    "shop": "produits",
+    "carRental": "voitures",
+    "dentalClinic": "soins",
+    "services": "services",
+    "tasks": "missions",
+    "properties": "logements"
+  },
   "forBusinesses": "Pour les entreprises",
   "explore": "Explorer"
 }

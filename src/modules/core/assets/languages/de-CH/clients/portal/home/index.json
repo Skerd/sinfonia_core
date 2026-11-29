@@ -2,6 +2,16 @@
   "path": "src/modules/core/clients/portal/home/index.tsx",
   "title": "Alles aus der Nähe, an einem Ort",
   "subtitle": "Einkaufen, ein Auto mieten, zum Zahnarzt oder ein neues Zuhause finden, bei Firmen in Ihrer Nähe.",
+  "subtitleFrame": "{items}, bei Firmen in Ihrer Nähe.",
+  "subtitleOr": "oder",
+  "subtitlePart": {
+    "shop": "einkaufen",
+    "carRental": "ein Auto mieten",
+    "dentalClinic": "zum Zahnarzt gehen",
+    "services": "Fachleute beauftragen",
+    "tasks": "einen Auftrag ausschreiben und Offerten erhalten",
+    "properties": "ein neues Zuhause finden"
+  },
   "byCity": "Nach Stadt entdecken",
   "what": "Was",
   "where": "Wo",
@@ -19,5 +29,14 @@
     "shop": "Produkt…",
     "services": "Dienstleistung, z. B. Logodesign…",
     "properties": "Projekt oder Wohnung…"
+  },
+  "whatPlaceholderFrame": "{items}…",
+  "whatPlaceholderPart": {
+    "shop": "Produkt",
+    "carRental": "Auto",
+    "dentalClinic": "Behandlung",
+    "services": "Dienstleistung",
+    "tasks": "Auftrag",
+    "properties": "Projekt"
   }
 }

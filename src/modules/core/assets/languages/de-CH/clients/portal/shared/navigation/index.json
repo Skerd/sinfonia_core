@@ -17,6 +17,15 @@
     "services": "Dienstleistungen suchen…",
     "properties": "Wohnungen und Projekte suchen…"
   },
+  "searchPlaceholderFrame": "{items} suchen…",
+  "searchPlaceholderPart": {
+    "shop": "Produkte",
+    "carRental": "Autos",
+    "dentalClinic": "Behandlungen",
+    "services": "Dienstleistungen",
+    "tasks": "Aufträge",
+    "properties": "Immobilien"
+  },
   "forBusinesses": "Für Unternehmen",
   "explore": "Entdecken"
 }

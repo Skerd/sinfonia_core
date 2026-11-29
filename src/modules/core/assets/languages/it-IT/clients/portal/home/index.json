@@ -2,6 +2,16 @@
   "path": "src/modules/core/clients/portal/home/index.tsx",
   "title": "Tutto ciò che è vicino, in un solo posto",
   "subtitle": "Fai acquisti, noleggia un'auto, prenota il dentista o trova la tua prossima casa presso le aziende vicino a te.",
+  "subtitleFrame": "{items} presso le aziende vicino a te.",
+  "subtitleOr": "o",
+  "subtitlePart": {
+    "shop": "fai acquisti",
+    "carRental": "noleggia un'auto",
+    "dentalClinic": "prenota il dentista",
+    "services": "trova un professionista",
+    "tasks": "pubblica un lavoro e ricevi preventivi",
+    "properties": "trova la tua prossima casa"
+  },
   "byCity": "Esplora per città",
   "what": "Cosa",
   "where": "Dove",
@@ -19,5 +29,14 @@
     "shop": "Prodotto…",
     "services": "Servizio, ad es. design del logo…",
     "properties": "Progetto o casa…"
+  },
+  "whatPlaceholderFrame": "{items}…",
+  "whatPlaceholderPart": {
+    "shop": "prodotto",
+    "carRental": "auto",
+    "dentalClinic": "trattamento",
+    "services": "servizio",
+    "tasks": "lavoro",
+    "properties": "progetto"
   }
 }

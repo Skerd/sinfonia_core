@@ -2,6 +2,16 @@
   "path": "src/modules/core/clients/portal/home/index.tsx",
   "title": "Gjithçka afër, në një vend",
   "subtitle": "Blini, merrni me qira një makinë, shkoni te dentisti ose gjeni shtëpinë tuaj të ardhshme te kompanitë pranë jush.",
+  "subtitleFrame": "{items} te kompanitë pranë jush.",
+  "subtitleOr": "ose",
+  "subtitlePart": {
+    "shop": "blini",
+    "carRental": "merrni me qira një makinë",
+    "dentalClinic": "shkoni te dentisti",
+    "services": "gjeni një profesionist",
+    "tasks": "publikoni një punë dhe merrni oferta",
+    "properties": "gjeni shtëpinë tuaj të ardhshme"
+  },
   "byCity": "Shfletoni sipas qytetit",
   "what": "Çfarë",
   "where": "Ku",
@@ -19,5 +29,14 @@
     "shop": "Produkt…",
     "services": "Shërbim, p.sh. dizajn logoje…",
     "properties": "Projekt ose banesë…"
+  },
+  "whatPlaceholderFrame": "{items}…",
+  "whatPlaceholderPart": {
+    "shop": "produkt",
+    "carRental": "makinë",
+    "dentalClinic": "trajtim",
+    "services": "shërbim",
+    "tasks": "punë",
+    "properties": "projekt"
   }
 }

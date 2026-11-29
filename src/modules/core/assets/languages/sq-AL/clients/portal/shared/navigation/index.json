@@ -17,6 +17,15 @@
     "services": "Kërko shërbime…",
     "properties": "Kërko banesa dhe projekte…"
   },
+  "searchPlaceholderFrame": "Kërko {items}…",
+  "searchPlaceholderPart": {
+    "shop": "produkte",
+    "carRental": "makina",
+    "dentalClinic": "trajtime",
+    "services": "shërbime",
+    "tasks": "punë",
+    "properties": "shtëpi"
+  },
   "forBusinesses": "Për bizneset",
   "explore": "Eksploro"
 }

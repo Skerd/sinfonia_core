@@ -2,6 +2,16 @@
   "path": "src/modules/core/clients/portal/home/index.tsx",
   "title": "Everything local, in one place",
   "subtitle": "Shop, rent a car, see a dentist or find your next home, from the companies near you.",
+  "subtitleFrame": "{items}, from the companies near you.",
+  "subtitleOr": "or",
+  "subtitlePart": {
+    "shop": "shop",
+    "carRental": "rent a car",
+    "dentalClinic": "see a dentist",
+    "services": "hire a professional",
+    "tasks": "post a job and get quotes",
+    "properties": "find your next home"
+  },
   "byCity": "Browse by city",
   "what": "What",
   "where": "Where",
@@ -19,5 +29,14 @@
     "shop": "Product…",
     "services": "Service, e.g. logo design…",
     "properties": "Project or home…"
+  },
+  "whatPlaceholderFrame": "{items}…",
+  "whatPlaceholderPart": {
+    "shop": "product",
+    "carRental": "car",
+    "dentalClinic": "treatment",
+    "services": "service",
+    "tasks": "job",
+    "properties": "project"
   }
 }

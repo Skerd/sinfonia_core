@@ -2,6 +2,16 @@
   "path": "src/modules/core/clients/portal/home/index.tsx",
   "title": "Tout ce qui est local, au même endroit",
   "subtitle": "Faites vos achats, louez une voiture, consultez un dentiste ou trouvez votre prochain logement auprès des entreprises près de chez vous.",
+  "subtitleFrame": "{items} auprès des entreprises près de chez vous.",
+  "subtitleOr": "ou",
+  "subtitlePart": {
+    "shop": "faites vos achats",
+    "carRental": "louez une voiture",
+    "dentalClinic": "consultez un dentiste",
+    "services": "trouvez un professionnel",
+    "tasks": "publiez une demande et recevez des devis",
+    "properties": "trouvez votre prochain logement"
+  },
   "byCity": "Explorer par ville",
   "what": "Quoi",
   "where": "Où",
@@ -19,5 +29,14 @@
     "shop": "Produit…",
     "services": "Service, p. ex. création de logo…",
     "properties": "Projet ou logement…"
+  },
+  "whatPlaceholderFrame": "{items}…",
+  "whatPlaceholderPart": {
+    "shop": "produit",
+    "carRental": "voiture",
+    "dentalClinic": "soin",
+    "services": "service",
+    "tasks": "mission",
+    "properties": "projet"
   }
 }
