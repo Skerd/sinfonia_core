@@ -15,6 +15,7 @@ import {PortalListedCompanyProvider} from "./portalListedCompany.tsx";
 import {SectionBaseProvider, sectionHref} from "./sectionBase.tsx";
 import {companySiteOrigin} from "./portalZone.ts";
 import {usePortalTitle} from "./portalTitle.ts";
+import {usePortalInstall} from "./portalInstall.ts";
 import {BlogSection} from "../blog/index.tsx";
 import {COMPANIES_REQUEST, companyLookupBody} from "./portalCompanies.ts";
 
@@ -52,6 +53,7 @@ function PortalCompanySite({contribution, children, resolveLanguageKey}: PortalC
     const onCompanyIndex = pathname === companyBase || pathname === `${companyBase}/`;
     // The company's own page is named after it; its inner pages (a car, a treatment) name themselves.
     usePortalTitle(card && onCompanyIndex ? card.name : undefined);
+    usePortalInstall(card ? {name: card.name, path: companyBase} : null);
 
     if (card === null) return <PortalNotFound />;
     const siteOrigin = companySiteOrigin(companySlug);

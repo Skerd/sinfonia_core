@@ -17,6 +17,7 @@ import {useFadeInOnChange} from "@coreModule/helpers/hooks/useFadeInOnChange.ts"
 import {isAccountTabSwitch} from "../accountArea.ts";
 import {usePortalSectionTexts} from "../portalSectionTexts.ts";
 import {usePortalTitleReset} from "../portalTitle.ts";
+import {usePortalInstall} from "../portalInstall.ts";
 import {usePortalAddressLanguage} from "../portalLanguage.ts";
 
 /**
@@ -37,6 +38,8 @@ function PortalLayout({resolveLanguageKey, languageCode}: WithLanguageType) {
     usePortalSectionTexts(sections, languageCode);
     usePortalTitleReset();
     usePortalAddressLanguage();
+    // A company's own site installs as the company, also when its page did not come through the API (which fills the same links).
+    usePortalInstall(site?.scope === "company" ? {name: site.company.name, path: "/"} : null);
 
     const page = useRef<HTMLDivElement>(null);
     // A tab of the same account area is faded by its shell, beside the list that stays.

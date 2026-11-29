@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Shown by sw.js when a page is opened with no connection. Self-contained: nothing else is reachable then. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kudoo</title>
+    <style>
+      :root { color-scheme: light dark; --bg: #ffffff; --fg: #18181b; --muted: #71717a; --accent: #d92d20; }
+      :root.dark { --bg: #09090b; --fg: #fafafa; --muted: #a1a1aa; }
+      @media (prefers-color-scheme: dark) { :root:not(.light) { --bg: #09090b; --fg: #fafafa; --muted: #a1a1aa; } }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+        background: var(--bg); color: var(--fg);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center;
+      }
+      main { max-width: 360px; }
+      img { width: 64px; height: 64px; }
+      h1 { margin: 20px 0 8px; font-size: 20px; font-weight: 600; }
+      p { margin: 0 0 24px; color: var(--muted); line-height: 1.5; }
+      button {
+        font: inherit; font-weight: 500; color: #ffffff; background: var(--accent);
+        border: 0; border-radius: 8px; padding: 10px 20px; cursor: pointer;
+      }
+      button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/pwa/icon-192.png" alt="" />
+      <h1 id="title">You're offline</h1>
+      <p id="text">Kudoo needs an internet connection. Check your connection and try again.</p>
+      <button type="button" id="retry">Try again</button>
+    </main>
+    <script>
+      // The language and theme the app last used on this site (core language-provider / theme-provider keys).
+      var copy = {
+        "it": ["Sei offline", "Kudoo ha bisogno di una connessione a internet. Controlla la connessione e riprova.", "Riprova"],
+        "en": ["You're offline", "Kudoo needs an internet connection. Check your connection and try again.", "Try again"],
+        "de": ["Du bist offline", "Kudoo braucht eine Internetverbindung. Prüfe deine Verbindung und versuche es erneut.", "Erneut versuchen"],
+        "fr": ["Vous êtes hors ligne", "Kudoo a besoin d'une connexion internet. Vérifiez votre connexion et réessayez.", "Réessayer"],
+        "sq": ["Je jashtë linje", "Kudoo ka nevojë për lidhje me internetin. Kontrollo lidhjen dhe provo përsëri.", "Provo përsëri"]
+      };
+      var stored = null, theme = null;
+      try {
+        stored = localStorage.getItem("client-ui-language");
+        theme = localStorage.getItem("client-ui-theme");
+      } catch (error) { /* storage blocked: the browser's language and the system theme apply */ }
+      var language = (stored || navigator.language || "en").slice(0, 2).toLowerCase();
+      var words = copy[language] || copy.en;
+      if (copy[language]) document.documentElement.lang = language;
+      if (theme === "light" || theme === "dark") document.documentElement.classList.add(theme);
+      document.title = words[0];
+      document.getElementById("title").textContent = words[0];
+      document.getElementById("text").textContent = words[1];
+      document.getElementById("retry").textContent = words[2];
+      document.getElementById("retry").addEventListener("click", function () { location.reload(); });
+      window.addEventListener("online", function () { location.reload(); });
+    </script>
+  </body>
+</html>

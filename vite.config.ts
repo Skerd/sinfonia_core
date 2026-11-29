@@ -49,43 +49,46 @@ function sinfoniaAppHtmlPlugin(appHtmlPath: string, appId: string): Plugin {
 }
 
 /**
- * Serve / copy each client's `apps/<id>/assets/favIcon.png` as `/favIcon.png`,
- * overriding the shared `public/favIcon.png` when the per-app file exists.
+ * Serve / copy each client's own `apps/<id>/assets/` files at the same paths from the site root, overriding the shared
+ * `public/` file there: its `favIcon.png`, its install manifest `manifest.webmanifest`, and its own `pwa/` icons (the
+ * panel's carry "panel" under the "k").
  */
-function sinfoniaAppFaviconPlugin(appRoot: string): Plugin {
-    const faviconPath = path.join(appRoot, "assets", "favIcon.png");
+const APP_FILE_TYPES: Record<string, string> = {
+    ".png": "image/png",
+    ".webmanifest": "application/manifest+json",
+};
+
+function sinfoniaAppRootFilesPlugin(appRoot: string): Plugin {
+    const assetsDir = path.join(appRoot, "assets");
     let outDir = path.resolve(__dirname, "dist");
 
-    const isFaviconRequest = (rawUrl: string | undefined): boolean => {
-        const pathname = (rawUrl ?? "").split("?")[0] ?? "";
-        return pathname === "/favIcon.png";
-    };
-
     return {
-        name: "sinfonia-app-favicon",
+        name: "sinfonia-app-root-files",
         configResolved(config) {
             outDir = path.resolve(config.root, config.build.outDir);
         },
         configureServer(server) {
-            if (!fs.existsSync(faviconPath)) {
+            if (!fs.existsSync(assetsDir)) {
                 return;
             }
             server.middlewares.use((req, res, next) => {
-                if (!isFaviconRequest(req.url)) {
+                const pathname = (req.url ?? "").split("?")[0] ?? "";
+                const filePath = path.join(assetsDir, pathname);
+                const contentType = APP_FILE_TYPES[path.extname(pathname)];
+                if (!contentType || !filePath.startsWith(assetsDir + path.sep) || !fs.existsSync(filePath)) {
                     next();
                     return;
                 }
-                res.setHeader("Content-Type", "image/png");
+                res.setHeader("Content-Type", contentType);
                 res.setHeader("Cache-Control", "no-cache");
-                fs.createReadStream(faviconPath).pipe(res);
+                fs.createReadStream(filePath).pipe(res);
             });
         },
         writeBundle() {
-            if (!fs.existsSync(faviconPath)) {
+            if (!fs.existsSync(assetsDir)) {
                 return;
             }
-            fs.mkdirSync(outDir, {recursive: true});
-            fs.copyFileSync(faviconPath, path.join(outDir, "favIcon.png"));
+            fs.cpSync(assetsDir, outDir, {recursive: true});
         },
     };
 }
@@ -160,7 +163,7 @@ export default defineConfig(({ mode }) => {
         plugins: [
             enabledModulesExcludePlugin(enabledModules),
             sinfoniaAppHtmlPlugin(sinfoniaApp.indexHtml, sinfoniaApp.appId),
-            sinfoniaAppFaviconPlugin(sinfoniaApp.appRoot),
+            sinfoniaAppRootFilesPlugin(sinfoniaApp.appRoot),
             /* Studio only, dev server only: reads and writes maestro's `*.views.ts`. The
                plugin is `apply: "serve"`, so it cannot reach a production build. */
             studioSourcePlugin({
