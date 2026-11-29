@@ -5,28 +5,5 @@
   "hourLabel": "Heure",
   "minuteLabel": "Min.",
   "secondLabel": "Sec.",
-  "clear": "Effacer",
-  "months": [
-    "Janvier",
-    "Février",
-    "Mars",
-    "Avril",
-    "Mai",
-    "Juin",
-    "Juillet",
-    "Août",
-    "Septembre",
-    "Octobre",
-    "Novembre",
-    "Décembre"
-  ],
-  "weekdays": [
-    "Di",
-    "Lu",
-    "Ma",
-    "Me",
-    "Je",
-    "Ve",
-    "Sa"
-  ]
+  "clear": "Effacer"
 }

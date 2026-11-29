@@ -7,5 +7,28 @@
   "today": "Sot, {date}",
   "selected": "{date}, e zgjedhur",
   "week": "Java {week}",
-  "weekNumber": "Numri i javës"
+  "weekNumber": "Numri i javës",
+  "months": [
+    "Janar",
+    "Shkurt",
+    "Mars",
+    "Prill",
+    "Maj",
+    "Qershor",
+    "Korrik",
+    "Gusht",
+    "Shtator",
+    "Tetor",
+    "Nëntor",
+    "Dhjetor"
+  ],
+  "weekdays": [
+    "Di",
+    "Hë",
+    "Ma",
+    "Më",
+    "Enj",
+    "Pre",
+    "Sht"
+  ]
 }

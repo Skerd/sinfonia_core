@@ -5,28 +5,5 @@
   "hourLabel": "Orë",
   "minuteLabel": "Min",
   "secondLabel": "Sek",
-  "clear": "Pastro",
-  "months": [
-    "Janar",
-    "Shkurt",
-    "Mars",
-    "Prill",
-    "Maj",
-    "Qershor",
-    "Korrik",
-    "Gusht",
-    "Shtator",
-    "Tetor",
-    "Nëntor",
-    "Dhjetor"
-  ],
-  "weekdays": [
-    "Di",
-    "Hë",
-    "Ma",
-    "Më",
-    "Enj",
-    "Pre",
-    "Sht"
-  ]
+  "clear": "Pastro"
 }

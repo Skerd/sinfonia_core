@@ -5,28 +5,5 @@
   "hourLabel": "Ore",
   "minuteLabel": "Min",
   "secondLabel": "Sec",
-  "clear": "Cancella",
-  "months": [
-    "Gennaio",
-    "Febbraio",
-    "Marzo",
-    "Aprile",
-    "Maggio",
-    "Giugno",
-    "Luglio",
-    "Agosto",
-    "Settembre",
-    "Ottobre",
-    "Novembre",
-    "Dicembre"
-  ],
-  "weekdays": [
-    "Do",
-    "Lu",
-    "Ma",
-    "Me",
-    "Gi",
-    "Ve",
-    "Sa"
-  ]
+  "clear": "Cancella"
 }

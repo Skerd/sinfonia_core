@@ -297,23 +297,6 @@ function dictText(
   return typeof value === "string" && value !== "" ? value : undefined
 }
 
-/** A dictionary entry when it is a string list of exactly `length` entries. */
-function dictStringList(
-  lang: LanguageDictionary | null,
-  key: string,
-  length: number,
-): readonly string[] | undefined {
-  const value = lang?.[key]
-  if (
-    Array.isArray(value) &&
-    value.length === length &&
-    value.every((x): x is string => typeof x === "string")
-  ) {
-    return value
-  }
-  return undefined
-}
-
 function resolvePlaceholder(
   lang: LanguageDictionary | null,
   explicit?: string,
@@ -473,9 +456,6 @@ export const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
     const drawerPortalContainer = useDrawerPortalContainer()
     const { currentLanguage } = useSelectedLanguage<LanguageDictionary>(LANGUAGE_PATH)
 
-    const monthNames = dictStringList(currentLanguage, "months", 12)
-    /** Sunday = 0 … Saturday = 6 (`Date#getDay()`). */
-    const weekdayNames = dictStringList(currentLanguage, "weekdays", 7)
     const resolvedPlaceholder = resolvePlaceholder(
       currentLanguage,
       placeholder,
@@ -687,8 +667,6 @@ export const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
                 )}
                 mode="single"
                 selected={dateValue}
-                monthNames={monthNames}
-                weekdayNames={weekdayNames}
                 captionLayout={calendarProps?.captionLayout ?? "dropdown"}
                 // `selected` alone does not drive the visible month, so a stored date far from
                 // today used to open on today's page with nothing selected in sight. The popover

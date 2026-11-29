@@ -7,5 +7,28 @@
   "today": "Oggi, {date}",
   "selected": "{date}, selezionato",
   "week": "Settimana {week}",
-  "weekNumber": "Numero della settimana"
+  "weekNumber": "Numero della settimana",
+  "months": [
+    "Gennaio",
+    "Febbraio",
+    "Marzo",
+    "Aprile",
+    "Maggio",
+    "Giugno",
+    "Luglio",
+    "Agosto",
+    "Settembre",
+    "Ottobre",
+    "Novembre",
+    "Dicembre"
+  ],
+  "weekdays": [
+    "Do",
+    "Lu",
+    "Ma",
+    "Me",
+    "Gi",
+    "Ve",
+    "Sa"
+  ]
 }

@@ -35,6 +35,23 @@ type CalendarLabels = NonNullable<React.ComponentProps<typeof DayPicker>["labels
  * Screen-reader labels in the app language (TD-F85): the texts come from the calendar's dictionary, the dates from
  * the core `formatDate` (the app language's month and weekday names), so no label stays in English.
  */
+/** A dictionary entry when it is a string list of exactly `length` entries. */
+function dictStringList(
+  lang: LanguageDictionary | null,
+  key: string,
+  length: number,
+): readonly string[] | undefined {
+  const value = lang?.[key]
+  if (
+    Array.isArray(value) &&
+    value.length === length &&
+    value.every((x): x is string => typeof x === "string")
+  ) {
+    return value
+  }
+  return undefined
+}
+
 function calendarLabels(dictionary: LanguageDictionary | null): CalendarLabels {
   const text = (key: keyof typeof ENGLISH_LABELS): string => {
     const value = dictionary?.[key]
@@ -286,6 +303,10 @@ function Calendar({
     () => ({ ...calendarLabels(currentLanguage), ...labels }),
     [currentLanguage, labels],
   )
+  // The app language's month and weekday names (`months` January–December, `weekdays` Sunday–Saturday): browsers
+  // without date data for a language (Albanian) would otherwise caption the grid in English. A caller's own names win.
+  const shownMonthNames = monthNames ?? dictStringList(currentLanguage, "months", 12)
+  const shownWeekdayNames = weekdayNames ?? dictStringList(currentLanguage, "weekdays", 7)
   const dropdownNavBounds = resolveDropdownNavBounds({
     captionLayout,
     startMonth,
@@ -295,11 +316,11 @@ function Calendar({
 
   const resolvedFormatters = React.useMemo(() => {
     const fromLanguage: Record<string, unknown> =
-      monthNames?.length === 12
+      shownMonthNames?.length === 12
         ? {
             formatMonthDropdown: (month: Date, dateLib?: DateLib) => {
               const lib = dateLib ?? new DateLib()
-              return monthNames[lib.getMonth(month)] ?? lib.format(month, "LLLL")
+              return shownMonthNames[lib.getMonth(month)] ?? lib.format(month, "LLLL")
             },
             ...(captionLayout === "label"
               ? {
@@ -310,7 +331,7 @@ function Calendar({
                   ) => {
                     const lib = dateLib ?? new DateLib(options)
                     const label =
-                      monthNames[lib.getMonth(month)] ?? lib.format(month, "LLLL")
+                      shownMonthNames[lib.getMonth(month)] ?? lib.format(month, "LLLL")
                     return `${label} ${lib.getYear(month)}`
                   },
                 }
@@ -321,7 +342,7 @@ function Calendar({
               month.toLocaleString(resolvedLocale?.code, { month: "short" }),
           }
 
-    if (weekdayNames?.length === 7) {
+    if (shownWeekdayNames?.length === 7) {
       fromLanguage.formatWeekdayName = (
         weekday: Date,
         options?: ConstructorParameters<typeof DateLib>[0],
@@ -329,12 +350,12 @@ function Calendar({
       ) => {
         const lib = dateLib ?? new DateLib(options)
         const idx = weekday.getDay()
-        return weekdayNames[idx] ?? lib.format(weekday, "cccccc")
+        return shownWeekdayNames[idx] ?? lib.format(weekday, "cccccc")
       }
     }
 
     return { ...fromLanguage, ...formatters }
-  }, [captionLayout, monthNames, weekdayNames, resolvedLocale?.code, formatters])
+  }, [captionLayout, shownMonthNames, shownWeekdayNames, resolvedLocale?.code, formatters])
 
   const mergedComponents = React.useMemo(
     () => ({
