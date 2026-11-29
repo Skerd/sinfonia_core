@@ -1,7 +1,7 @@
 import type {HomeContribution} from "@coreModule/helpers/types/homeContribution.types.ts";
 
-/** The company's own edit form, where its logo and NIPT/VAT are set (the "Edit" of Company → info). */
-function companyEditPage(company: {id: string; name: string}): string {
+/** The company's own edit form, where its logo, NIPT/VAT and bank account are set (the "Edit" of Company → info). */
+export function companyEditPage(company: {id: string; name: string}): string {
     return `/tenancy/systemSettings/companies/edit?${new URLSearchParams({companyId: company.id, companyName: company.name})}`;
 }
 
