@@ -13,8 +13,8 @@
     "item": "Car"
   },
   "vehicle": {
-    "tab": "Exact cars",
-    "item": "Exact car"
+    "tab": "Cars",
+    "item": "Car"
   },
   "treatment": {
     "tab": "Dental",
