@@ -132,6 +132,9 @@ describe("formatDate", () => {
             document.documentElement.lang = "sq-AL";
             expect(formatDate(date, {timeZone: "UTC", format: {day: "numeric", month: "long", year: "numeric"}})).toBe("5 Mars 2026");
             expect(formatDate(date, {timeZone: "UTC", format: {weekday: "short", day: "numeric", month: "short"}})).toBe("Enj 5 Mar");
+            // No English word between the date and the time
+            expect(formatDate(date, {timeZone: "UTC", format: {weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"}}))
+                .not.toMatch(/\bat\b/);
         } finally {
             supported.mockRestore();
             document.documentElement.lang = before;

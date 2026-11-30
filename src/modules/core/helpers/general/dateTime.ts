@@ -179,6 +179,8 @@ export function formatDate(date: Date | string | number | null | undefined, opti
             if (part.type === "weekday") {
                 return (format.weekday === "long" ? names.weekdays : names.weekdaysShort)[weekday] ?? part.value;
             }
+            // The borrowed English layout joins a long date and its time with the word "at" ("1 December at 11:00")
+            if (part.type === "literal" && part.value.trim() === "at") return ", ";
             return part.value;
         })
         .join("");
