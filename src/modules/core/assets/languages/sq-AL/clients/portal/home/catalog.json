@@ -5,6 +5,7 @@
   "priceMin": "Çmimi min.",
   "priceMax": "Çmimi maks.",
   "sort": "Rendit sipas",
+  "filtersButton": "Filtrat",
   "sorts": {
     "newest": "Më të rejat",
     "priceAsc": "Çmimi: nga më i ulëti te më i larti",

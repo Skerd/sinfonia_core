@@ -5,6 +5,7 @@
   "priceMin": "Preis ab",
   "priceMax": "Preis bis",
   "sort": "Sortieren nach",
+  "filtersButton": "Filter",
   "sorts": {
     "newest": "Neueste",
     "priceAsc": "Preis: aufsteigend",

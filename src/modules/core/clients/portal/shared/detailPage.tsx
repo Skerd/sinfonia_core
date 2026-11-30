@@ -73,12 +73,12 @@ function DetailPage({kind, title, crumbs = [], media, story, children, below, ke
                 </div>
 
                 {media ? (
-                    <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-                        <div className="flex min-w-0 flex-col gap-10">
-                            {media}
-                            {story}
-                        </div>
-                        <div className="flex min-w-0 flex-col gap-7 lg:sticky lg:top-28 lg:self-start">{children}</div>
+                    // On a phone the price and the action follow the photos and the story comes after them; from `lg` the
+                    // story sits under the photos and the action column stays beside both.
+                    <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-x-14">
+                        <div className="min-w-0 lg:col-start-1 lg:row-start-1">{media}</div>
+                        <div className="flex min-w-0 flex-col gap-7 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">{children}</div>
+                        {story ? <div className="flex min-w-0 flex-col gap-10 lg:col-start-1 lg:row-start-2">{story}</div> : null}
                     </div>
                 ) : (
                     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] lg:gap-14">

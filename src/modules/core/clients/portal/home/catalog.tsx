@@ -2,7 +2,7 @@ import {compose} from "redux";
 import {useLayoutEffect, useMemo, useRef, useState} from "react";
 import {Link, useNavigate, useSearchParams} from "react-router-dom";
 import {toast} from "sonner";
-import {IconBellPlus, IconCheck} from "@tabler/icons-react";
+import {IconAdjustmentsHorizontal, IconBellPlus, IconCheck} from "@tabler/icons-react";
 import {cn} from "@coreModule/components/lib/utils.ts";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import useHttpRequest from "@coreModule/helpers/hooks/useHttpRequest.ts";
@@ -115,6 +115,9 @@ type CatalogProps = WithLanguageType & {
 function Catalog({landing, resolveLanguageKey}: CatalogProps) {
     const {sections} = usePortalSite();
     const [params, setParams] = useSearchParams();
+    // On a phone the filters fold behind one button (they filled the whole first screen); from `sm` they stay open.
+    const [filtersOpen, setFiltersOpen] = useState(false);
+    const activeFilterCount = [...params.keys()].filter((key) => key.startsWith(CATALOG_FILTER_PREFIX) || key === "priceMin" || key === "priceMax").length;
     const search = useMemo(() => landing ? landingSearch(params, landing.section, landing.city) : params, [params, landing]);
     // The visitor's own narrowing: a landing page's city is the page, not a search.
     const narrowed = useMemo(() => isNarrowedSearch(params), [params]);
@@ -198,7 +201,14 @@ function Catalog({landing, resolveLanguageKey}: CatalogProps) {
             {active?.Intro ? <SectionBaseProvider base={`/${active.path}`}><active.Intro /></SectionBaseProvider> : null}
 
             {active ? (
-                <div className="flex flex-wrap items-end gap-3 rounded-2xl border bg-card p-4">
+                <Button type="button" variant="outline" className="self-start sm:hidden" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((open) => !open)}>
+                    <IconAdjustmentsHorizontal className="size-4" aria-hidden />
+                    {resolveLanguageKey("filtersButton")}
+                    {activeFilterCount ? ` (${activeFilterCount})` : ""}
+                </Button>
+            ) : null}
+            {active ? (
+                <div className={cn("flex-wrap items-end gap-3 rounded-2xl border bg-card p-4", filtersOpen ? "flex" : "hidden sm:flex")}>
                     {active.Filters ? <active.Filters /> : null}
                     {(["priceMin", "priceMax"] as const).map((key) => (
                         <CatalogFilterField key={key} label={resolveLanguageKey(key)}>
