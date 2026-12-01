@@ -33,7 +33,13 @@ export function createFormFieldRenderer<T extends FieldValues>({
         if (canRender && !canRender(binding)) return null;
 
         if (isCompoundFormWidget(binding.widget)) {
-            return <div key={index} data-tour={`field.${binding.name}`}>{renderCompoundWidget(Widget, binding, resolveLanguageKey, extra)}</div>;
+            // A compound widget owns its FormField, so its description is drawn here, as FormDescription draws it below.
+            return (
+                <div key={index} data-tour={`field.${binding.name}`}>
+                    {renderCompoundWidget(Widget, binding, resolveLanguageKey, extra)}
+                    {binding.description && <p className="mt-2 text-sm text-muted-foreground">{resolveLanguageKey(binding.description)}</p>}
+                </div>
+            );
         }
 
         // `data-tour`: what a setup guide's tip points at (D179).
