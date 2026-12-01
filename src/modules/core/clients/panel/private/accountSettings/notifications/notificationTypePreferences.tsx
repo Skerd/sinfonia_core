@@ -5,7 +5,10 @@ import {compose} from "redux";
 import withLanguage, {WithLanguageType} from "@coreModule/helpers/hocs/withLanguage.tsx";
 import useHttpRequest, {type HttpRequest} from "@coreModule/helpers/hooks/useHttpRequest.ts";
 import {RootState} from "@coreModule/helpers/redux/store/generalStore.ts";
+import {IconInfoCircle} from "@tabler/icons-react";
 import {Switch} from "@coreModule/components/ui/switch.tsx";
+import TooltipDisplayer from "@coreModule/components/custom/tooltipDisplayer.tsx";
+import {Button} from "@coreModule/components/ui/button.tsx";
 import {getNotificationTypeGroups} from "@coreModule/helpers/moduleContributions/loadNotificationTypesContributions.ts";
 import type {NotificationPreferencesFormResponseType} from "armonia/src/modules/core/api/user/private/notifications/notificationPreferences.form.response.type.ts";
 import type {NotificationPreferenceFormType} from "armonia/src/modules/core/api/user/private/notifications/notificationPreference.form.type.ts";
@@ -95,15 +98,31 @@ function NotificationTypePreferences({resolveLanguageKey, specificUserId}: Notif
                         <h4 className="text-sm font-medium text-muted-foreground">{group.title}</h4>
                         <div className="flex flex-col divide-y rounded-lg border">
                             {group.types.map((type) => (
-                                <label key={type.code} className="flex items-center justify-between gap-4 px-4 py-3">
-                                    <span className="text-sm">{type.title}</span>
+                                <div key={type.code} className="flex items-center justify-between gap-4 px-4 py-3">
+                                    {/* The ⓘ sits outside the label, so tapping it shows the help without flipping the switch. */}
+                                    <div className="flex min-w-0 items-center gap-1.5">
+                                        <label htmlFor={`notificationType-${type.code}`} className="cursor-pointer text-sm">{type.title}</label>
+                                        {type.description && (
+                                            <TooltipDisplayer tooltip={type.description} contentClassName="max-w-xs">
+                                                <Button
+                                                    variant="bare"
+                                                    type="button"
+                                                    aria-label={type.description}
+                                                    className="shrink-0 rounded-md p-0.5 text-muted-foreground hover:text-foreground"
+                                                >
+                                                    <IconInfoCircle size={16} aria-hidden />
+                                                </Button>
+                                            </TooltipDisplayer>
+                                        )}
+                                    </div>
                                     <Switch
+                                        id={`notificationType-${type.code}`}
                                         checked={!muted.has(type.code)}
                                         disabled={busy}
                                         onCheckedChange={(checked) => toggle(type.code, checked)}
                                         aria-label={type.title}
                                     />
-                                </label>
+                                </div>
                             ))}
                         </div>
                     </section>
