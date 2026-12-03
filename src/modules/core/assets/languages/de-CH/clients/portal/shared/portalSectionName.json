@@ -23,5 +23,9 @@
   "tasks": {
     "title": "Ausschreibungen",
     "description": "Aufträge von Kundinnen und Kunden. Fachleute offerieren, die Kundschaft wählt."
+  },
+  "posts": {
+    "title": "Kleinanzeigen",
+    "description": "Autos, Handys, Wohnungen, Jobs und mehr, von Privaten und Firmen."
   }
 }

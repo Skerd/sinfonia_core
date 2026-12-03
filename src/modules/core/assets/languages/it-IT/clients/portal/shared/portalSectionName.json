@@ -23,5 +23,9 @@
   "tasks": {
     "title": "Richieste di preventivo",
     "description": "Lavori pubblicati dai clienti. I professionisti fanno un'offerta, il cliente sceglie."
+  },
+  "posts": {
+    "title": "Annunci",
+    "description": "Auto, telefoni, case, lavoro e altro, pubblicati da privati e aziende."
   }
 }

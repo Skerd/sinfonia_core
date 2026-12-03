@@ -23,5 +23,9 @@
   "tasks": {
     "title": "Demandes de devis",
     "description": "Des travaux publiés par des clients. Les pros font une offre, le client choisit."
+  },
+  "posts": {
+    "title": "Petites annonces",
+    "description": "Voitures, téléphones, logements, emplois et plus, publiés par des particuliers et des entreprises."
   }
 }

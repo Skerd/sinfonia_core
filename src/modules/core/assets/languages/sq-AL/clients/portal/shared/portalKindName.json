@@ -27,5 +27,9 @@
   "task": {
     "tab": "Kërkesat për ofertë",
     "item": "Kërkesë për ofertë"
+  },
+  "post": {
+    "tab": "Njoftime",
+    "item": "Njoftim"
   }
 }

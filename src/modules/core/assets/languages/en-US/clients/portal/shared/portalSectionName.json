@@ -23,5 +23,9 @@
   "tasks": {
     "title": "Tasks",
     "description": "Jobs clients posted. Pros send quotes; the client picks one."
+  },
+  "posts": {
+    "title": "Classifieds",
+    "description": "Cars, phones, homes, jobs and more, posted by people and businesses."
   }
 }

@@ -27,5 +27,9 @@
   "task": {
     "tab": "Richieste di preventivo",
     "item": "Richiesta di preventivo"
+  },
+  "post": {
+    "tab": "Annunci",
+    "item": "Annuncio"
   }
 }

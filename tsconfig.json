@@ -32,6 +32,7 @@
     "baseUrl": ".",
     "paths": {
       "@carRentalModule/*": ["./src/modules/carRental/*"],
+      "@classifiedsModule/*": ["./src/modules/classifieds/*"],
       "@coreModule/*": ["./src/modules/core/*"],
       "@dentalClinicModule/*": ["./src/modules/dentalClinic/*"],
       "@eCommerceModule/*": ["./src/modules/eCommerce/*"],

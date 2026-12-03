@@ -23,5 +23,9 @@
   "tasks": {
     "title": "Kërkesat për ofertë",
     "description": "Punë të publikuara nga klientët. Profesionistët ofertojnë, klienti zgjedh njërin."
+  },
+  "posts": {
+    "title": "Njoftime",
+    "description": "Makina, celularë, shtëpi, punë e më shumë, të postuara nga njerëz dhe biznese."
   }
 }
