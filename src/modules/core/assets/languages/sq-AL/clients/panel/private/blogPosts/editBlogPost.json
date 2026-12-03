@@ -15,7 +15,8 @@
     "contentLabel": "Përmbajtja",
     "contentPlaceholder": "Shkruani artikullin e plotë",
     "mainImageLabel": "Imazhi i kopertinës",
-    "imageGalleryLabel": "Galeria e imazheve"
+    "imageGalleryLabel": "Galeria e imazheve",
+    "videoGalleryLabel": "Galeria e videove"
   },
   "axios": {
     "start": {

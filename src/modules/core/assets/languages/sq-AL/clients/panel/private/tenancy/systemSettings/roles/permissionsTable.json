@@ -109,7 +109,8 @@
       "publishedAt": "Publikuar më",
       "slug": "Slug",
       "title": "Titulli",
-      "updatedAt": "Përditësuar më"
+      "updatedAt": "Përditësuar më",
+      "videoGallery": "Galeria e videove"
     },
     "Blogcategories": {
       "blogcategories": "Kategoritë e blogut",
@@ -138,6 +139,7 @@
       "slug": "Slug",
       "title": "Titulli",
       "updatedAt": "Përditësuar më",
+      "videoGallery": "Galeria e videove",
       "publish": "Publiko artikullin",
       "unpublish": "Hiq nga publikimi"
     },

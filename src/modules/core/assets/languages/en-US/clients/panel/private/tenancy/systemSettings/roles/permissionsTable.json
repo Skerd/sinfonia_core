@@ -109,7 +109,8 @@
       "publishedAt": "Published at",
       "slug": "Slug",
       "title": "Title",
-      "updatedAt": "Updated at"
+      "updatedAt": "Updated at",
+      "videoGallery": "Video gallery"
     },
     "Blogcategories": {
       "blogcategories": "Blog categories",
@@ -138,6 +139,7 @@
       "slug": "Slug",
       "title": "Title",
       "updatedAt": "Updated at",
+      "videoGallery": "Video gallery",
       "publish": "Publish post",
       "unpublish": "Unpublish post"
     },

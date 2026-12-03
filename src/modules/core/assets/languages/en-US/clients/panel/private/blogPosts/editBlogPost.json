@@ -15,7 +15,8 @@
     "contentLabel": "Content",
     "contentPlaceholder": "Write the full post",
     "mainImageLabel": "Cover image",
-    "imageGalleryLabel": "Image gallery"
+    "imageGalleryLabel": "Image gallery",
+    "videoGalleryLabel": "Video gallery"
   },
   "errorTitle": "Failed to load post",
   "errorDescription": "Please click here to retry fetching post data",

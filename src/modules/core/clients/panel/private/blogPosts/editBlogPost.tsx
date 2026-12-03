@@ -14,6 +14,7 @@ export default createGenericEditPage<BlogPost, EditBlogPostFormType>({
         category: data.category._id,
         mainImage: data.mainImage?._id ?? data.mainImage,
         imageGallery: data.imageGallery?.map((media) => media._id) ?? [],
+        videoGallery: data.videoGallery?.map((media) => media._id) ?? [],
     }),
     submitIcon: <IconDeviceFloppy />,
 });

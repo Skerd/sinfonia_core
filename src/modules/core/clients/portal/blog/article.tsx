@@ -187,6 +187,7 @@ function BlogArticlePage({resolveLanguageKey}: WithLanguageType) {
     }
 
     const gallery = post.imageGallery ?? [];
+    const videos = post.videoGallery ?? [];
     const photos: GalleryMediaItem[] = [
         ...(post.mainImage ? [{key: "cover", src: post.mainImage, video: false}] : []),
         ...gallery.map((src, index) => ({key: `gallery-${index}`, src, video: false})),
@@ -255,6 +256,14 @@ function BlogArticlePage({resolveLanguageKey}: WithLanguageType) {
                             >
                                 <img src={url} alt="" loading="lazy" className="block aspect-[4/3] w-full bg-muted object-cover" />
                             </Button>
+                        ))}
+                    </div>
+                ) : null}
+
+                {videos.length > 0 ? (
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        {videos.map((url) => (
+                            <video key={url} src={url} controls playsInline preload="metadata" className="block aspect-video w-full overflow-hidden rounded-2xl bg-black object-contain" />
                         ))}
                     </div>
                 ) : null}

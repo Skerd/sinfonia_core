@@ -15,7 +15,8 @@
     "contentLabel": "Inhalt",
     "contentPlaceholder": "Den vollständigen Beitrag schreiben",
     "mainImageLabel": "Titelbild",
-    "imageGalleryLabel": "Bildergalerie"
+    "imageGalleryLabel": "Bildergalerie",
+    "videoGalleryLabel": "Videogalerie"
   },
   "axios": {
     "start": {

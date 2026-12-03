@@ -15,7 +15,8 @@
     "contentLabel": "Contenu",
     "contentPlaceholder": "Rédigez l'article complet",
     "mainImageLabel": "Image de couverture",
-    "imageGalleryLabel": "Galerie d'images"
+    "imageGalleryLabel": "Galerie d'images",
+    "videoGalleryLabel": "Galerie de vidéos"
   },
   "axios": {
     "start": {"title": "Création de l'article", "time": 3000},

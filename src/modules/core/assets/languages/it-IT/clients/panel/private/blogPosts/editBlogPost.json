@@ -15,7 +15,8 @@
     "contentLabel": "Contenuto",
     "contentPlaceholder": "Scrivi l'articolo completo",
     "mainImageLabel": "Immagine di copertina",
-    "imageGalleryLabel": "Galleria immagini"
+    "imageGalleryLabel": "Galleria immagini",
+    "videoGalleryLabel": "Galleria video"
   },
   "axios": {
     "start": {
