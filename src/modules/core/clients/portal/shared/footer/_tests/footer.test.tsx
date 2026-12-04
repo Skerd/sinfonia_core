@@ -22,8 +22,9 @@ vi.mock("@coreModule/helpers/hooks/useDynamicLanguage.ts", () => ({
     }),
 }));
 vi.mock("@coreModule/clients/portal/shared/portalZone.ts", () => ({portalApexOrigin: () => "http://portal.example.test:5212"}));
-// The real switch reads the app's ThemeProvider; here it only has to be placed.
+// The real switches read the app's ThemeProvider and store; here they only have to be placed.
 vi.mock("@coreModule/components/custom/preferences/themeSwitch.tsx", () => ({default: () => <button type="button">Theme</button>}));
+vi.mock("@coreModule/components/custom/preferences/languageSwitch.tsx", () => ({default: () => <button type="button">Language</button>}));
 
 import PortalFooter from "../index.tsx";
 

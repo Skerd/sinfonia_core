@@ -12,6 +12,7 @@ import {usePortalSite} from "../portalSiteContext.tsx";
 import {usePortalLandings} from "../portalLandings.ts";
 import {sectionHref} from "../sectionBase.tsx";
 import {portalApexOrigin} from "../portalZone.ts";
+import LanguageSwitch from "@coreModule/components/custom/preferences/languageSwitch.tsx";
 import ThemeSwitch from "@coreModule/components/custom/preferences/themeSwitch.tsx";
 import ReportButton from "@coreModule/components/custom/report/reportButton.tsx";
 
@@ -133,8 +134,11 @@ function PortalFooter({resolveLanguageKey}: WithLanguageType) {
                     ) : null}
                     {/* Anyone can report a business to the platform from its own site (D191); the apex is the platform itself. */}
                     {site.scope === "company" ? <ReportButton kind="core.company" recordId={company._id} variant="link" /> : null}
-                    {/* Moved from the header (2026-11-23): a preference set once, not on every visit. */}
-                    <ThemeSwitch />
+                    {/* The visitor's preferences, also in the header: language, then light/dark. */}
+                    <div className="flex items-center gap-1">
+                        <LanguageSwitch />
+                        <ThemeSwitch />
+                    </div>
                 </div>
             </div>
         </footer>

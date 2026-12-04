@@ -53,6 +53,16 @@ function Brand() {
         : <span className="truncate font-display text-lg font-bold tracking-tight">{site.company.name}</span>;
 }
 
+/**
+ * The site's name beside its logo on a phone, where the header has room (user, 2026-12-04): "Kudoo" on the apex (the
+ * platform company), the company's own name on its site. A site without a logo already shows its name as the brand.
+ */
+function BrandName() {
+    const {site} = usePortalSite();
+    if (!site?.company.logo) return null;
+    return <span className="min-w-0 truncate font-display text-lg font-bold tracking-tight sm:hidden">{site.company.name}</span>;
+}
+
 /** Typing searches by itself after this pause, as the panel's list search does. */
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -188,8 +198,10 @@ function PortalNavigation({resolveLanguageKey}: WithLanguageType) {
     return (
         <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
             <div className="site-container flex h-20 items-center gap-3 lg:gap-6">
-                <Link to="/" className="flex min-w-0 shrink-0 items-center" aria-label={resolveLanguageKey("home")}>
-                    <Brand />
+                {/* On a phone the name may shorten so the cart and menu keep their place. */}
+                <Link to="/" className="flex min-w-0 items-center gap-2 max-sm:shrink sm:shrink-0" aria-label={resolveLanguageKey("home")}>
+                    <span className="flex shrink-0 items-center"><Brand /></span>
+                    <BrandName />
                 </Link>
                 {sections.length > INLINE_SECTIONS_MAX ? (
                     <ExploreMenu sections={sections} activeLink={activeLink} resolveLanguageKey={resolveLanguageKey} />
@@ -224,9 +236,10 @@ function PortalNavigation({resolveLanguageKey}: WithLanguageType) {
                     {sections.map(({section, path, NavAction}) => NavAction ? (
                         <SectionBaseProvider key={section} base={`/${path}`}><NavAction /></SectionBaseProvider>
                     ) : null)}
-                    {/* The theme switch lives in the footer: the header keeps what people use on every visit. */}
+                    {/* Language and light/dark side by side, as in the footer and the phone menu (user, 2026-12-04). */}
                     <div className="hidden items-center sm:flex">
                         <LanguageSwitch />
+                        <ThemeSwitch />
                     </div>
                     {token ? (
                         <DropdownMenu modal={false}>
@@ -290,7 +303,9 @@ function PortalNavigation({resolveLanguageKey}: WithLanguageType) {
                                     </Button>
                                 )}
                             </div>
-                            <div className="mt-auto flex items-center gap-1 p-4">
+                            {/* Under the account links, not pinned to the bottom edge, where a phone browser's toolbar can cover them. */}
+                            <Separator className="my-4" />
+                            <div className="flex items-center gap-1 px-4">
                                 <LanguageSwitch showTitles />
                                 <ThemeSwitch showTitles />
                             </div>
