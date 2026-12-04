@@ -16,7 +16,8 @@
     "propertyDevelopment": "Bauadministration",
     "swissOutreach": "Schweizer Akquise",
     "carRental": "Autovermietung",
-    "dentalClinic": "Zahnarztpraxis"
+    "dentalClinic": "Zahnarztpraxis",
+    "classifieds": "Kleinanzeigen"
   },
   "axios": {
     "start": {

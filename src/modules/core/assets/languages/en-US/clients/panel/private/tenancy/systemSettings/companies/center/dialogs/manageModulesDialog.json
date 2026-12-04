@@ -16,7 +16,8 @@
     "propertyDevelopment": "Property development",
     "swissOutreach": "Swiss outreach",
     "carRental": "Car rental",
-    "dentalClinic": "Dental clinic"
+    "dentalClinic": "Dental clinic",
+    "classifieds": "Buy & Sell"
   },
   "axios": {
     "start": {
