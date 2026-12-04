@@ -28,7 +28,9 @@
     "carRental": "Kategori ose model makine…",
     "shop": "Produkt…",
     "services": "Shërbim, p.sh. dizajn logoje…",
-    "properties": "Projekt ose banesë…"
+    "properties": "Projekt ose banesë…",
+    "tasks": "Punë, p.sh. lyerje ose hidraulik…",
+    "posts": "Makinë, celular, shtëpi ose çdo gjë tjetër…"
   },
   "whatPlaceholderFrame": "{items}…",
   "whatPlaceholderPart": {

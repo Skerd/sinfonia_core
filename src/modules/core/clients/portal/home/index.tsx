@@ -39,6 +39,7 @@ function CatalogSearch({cities, resolveLanguageKey}: {cities: readonly string[];
         <CatalogSearchForm
             key={named}
             cities={cities}
+            kind={params.get("kind")}
             query={query}
             city={named}
             resolveLanguageKey={resolveLanguageKey}
@@ -66,6 +67,7 @@ function CatalogSearch({cities, resolveLanguageKey}: {cities: readonly string[];
 
 function CatalogSearchForm({
     cities,
+    kind,
     query,
     city: initialCity,
     resolveLanguageKey,
@@ -73,6 +75,8 @@ function CatalogSearchForm({
     onSearch,
 }: {
     cities: readonly string[];
+    /** The catalog tab the form sits under: its section's own hint ("Car class or model…"); none, every section's. */
+    kind: string | null;
     query: string;
     city: string;
     resolveLanguageKey: ResolveLanguageKey;
@@ -84,6 +88,7 @@ function CatalogSearchForm({
     onSearch: (query: string, city: string) => void;
 }) {
     const {sections} = usePortalSite();
+    const tabSection = kind ? sections.find((section) => section.catalogs?.some((catalog) => catalog.kind === kind)) : undefined;
     const [text, setText] = useState(query);
     /* The query this form last put in the URL: its echo must not undo keys typed since (as the panel's ListSearchBar). */
     const sent = useRef(query);
@@ -158,7 +163,7 @@ function CatalogSearchForm({
                         if (!next.trim()) sendQuery("");
                         else timer.current = window.setTimeout(() => sendQuery(next), SEARCH_DEBOUNCE_MS);
                     }}
-                    placeholder={searchPlaceholder(resolveLanguageKey, "whatPlaceholder", sections)}
+                    placeholder={searchPlaceholder(resolveLanguageKey, "whatPlaceholder", tabSection ? [tabSection] : sections)}
                     aria-label={resolveLanguageKey("what")}
                 />
             </InputGroup>
@@ -313,7 +318,7 @@ function LandingLinks({resolveLanguageKey}: {resolveLanguageKey: ResolveLanguage
     );
 }
 
-/** The home page: the site's intro, one search across everything, the sections' own blocks, the catalog, then the journal. */
+/** The home page: the site's intro, the catalog (its tabs, then one search and the tab's filters, the sections' own blocks, the items), then the journal. */
 function PortalHomePage({resolveLanguageKey}: WithLanguageType) {
     const {site, sections} = usePortalSite();
     const [params] = useSearchParams();
@@ -328,21 +333,24 @@ function PortalHomePage({resolveLanguageKey}: WithLanguageType) {
 
     return (
         <div className="site-container flex flex-col gap-12 py-8 sm:gap-16 sm:py-12">
-            <div className="flex flex-col gap-6">
+            {/* The intro leads straight into the catalog's tabs; the parts below keep the wider gap. On a phone the title
+                stays short and the subtitle goes, so the tabs and the search show on the first screen. */}
+            <div className="flex flex-col gap-6 sm:gap-8">
                 {site.scope === "company" ? (
                     <CompanyIntro company={site.company} resolveLanguageKey={resolveLanguageKey} />
                 ) : (
-                    <section className="flex flex-col gap-4 pt-6 sm:pt-12">
-                        <h1 className="max-w-3xl font-display text-4xl leading-[1.05] font-bold tracking-tight sm:text-6xl">{resolveLanguageKey("title")}</h1>
-                        <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">{sectionsText(resolveLanguageKey, "subtitle", sections, ` ${resolveLanguageKey("subtitleOr")} `) ?? resolveLanguageKey("subtitle")}</p>
+                    <section className="flex flex-col gap-4">
+                        <h1 className="max-w-3xl font-display text-[1.75rem] leading-[1.1] font-bold tracking-tight sm:text-6xl sm:leading-[1.05]">{resolveLanguageKey("title")}</h1>
+                        <p className="hidden max-w-xl text-lg leading-relaxed text-muted-foreground sm:block">{sectionsText(resolveLanguageKey, "subtitle", sections, ` ${resolveLanguageKey("subtitleOr")} `) ?? resolveLanguageKey("subtitle")}</p>
                     </section>
                 )}
-                <CatalogSearch cities={site.cities} resolveLanguageKey={resolveLanguageKey} />
+                <Catalog
+                    search={<CatalogSearch cities={site.cities} resolveLanguageKey={resolveLanguageKey} />}
+                    showcase={browsing ? sections.map(({section, path, Home}) => Home ? (
+                        <SectionBaseProvider key={section} base={`/${path}`}><Home /></SectionBaseProvider>
+                    ) : null) : null}
+                />
             </div>
-            {browsing ? sections.map(({section, path, Home}) => Home ? (
-                <SectionBaseProvider key={section} base={`/${path}`}><Home /></SectionBaseProvider>
-            ) : null) : null}
-            <Catalog />
             {browsing ? <LandingLinks resolveLanguageKey={resolveLanguageKey} /> : null}
             {browsing ? <BlogSection /> : null}
         </div>

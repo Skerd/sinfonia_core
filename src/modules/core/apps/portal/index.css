@@ -85,7 +85,9 @@ body {
  */
 [data-slot="input"],
 [data-slot="native-select"],
-[data-slot="select-trigger"] {
+[data-slot="select-trigger"],
+/* DateInput's field: its popover trigger takes over the input's slot name. */
+input[data-slot="popover-trigger"] {
     height: 2.5rem;
 }
 

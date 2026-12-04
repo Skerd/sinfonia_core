@@ -28,7 +28,9 @@
     "carRental": "Categoria o modello di auto…",
     "shop": "Prodotto…",
     "services": "Servizio, ad es. design del logo…",
-    "properties": "Progetto o casa…"
+    "properties": "Progetto o casa…",
+    "tasks": "Lavoro, ad es. tinteggiatura o idraulica…",
+    "posts": "Auto, telefono, casa o altro…"
   },
   "whatPlaceholderFrame": "{items}…",
   "whatPlaceholderPart": {

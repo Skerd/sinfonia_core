@@ -109,10 +109,14 @@ function SaveSearchButton({params, resolveLanguageKey}: {params: URLSearchParams
 type CatalogProps = WithLanguageType & {
     /** A city landing page (D181): only this section's kinds, all in this city, the first kind while the address names none. */
     landing?: {section: PortalSection; city: string};
+    /** The home's "what" and "where" search: under the tabs, so the chosen tab's filters follow straight on. */
+    search?: React.ReactNode;
+    /** The sections' own blocks (the shop's), between the controls and the items. */
+    showcase?: React.ReactNode;
 };
 
-/** Every kind the host's sections list, as tabs; the chosen kind's filters; its items. */
-function Catalog({landing, resolveLanguageKey}: CatalogProps) {
+/** Every kind the host's sections list, as tabs; the search and the chosen kind's filters; its items. */
+function Catalog({landing, search: searchBar, showcase, resolveLanguageKey}: CatalogProps) {
     const {sections} = usePortalSite();
     const [params, setParams] = useSearchParams();
     // On a phone the filters fold behind one button (they filled the whole first screen); from `sm` they stay open.
@@ -149,7 +153,7 @@ function Catalog({landing, resolveLanguageKey}: CatalogProps) {
         if (key !== "page") next.delete("page");
     });
 
-    if (catalogs.length === 0) return null;
+    if (catalogs.length === 0) return searchBar || showcase ? <>{searchBar}{showcase}</> : null;
     // Choosing a kind is a link a search engine follows too: the same address the tab used to write (D181).
     const defaultKind = landing ? catalogs[0].kind : ALL;
     const kindHref = (kind: string) => {
@@ -165,6 +169,7 @@ function Catalog({landing, resolveLanguageKey}: CatalogProps) {
     const page = form.page ?? 1;
     const group = active ? groups?.find((candidate) => candidate.kind === active.kind) : undefined;
     const pageCount = group ? Math.ceil(group.total / CATALOG_PAGE_SIZE) : 0;
+    const showsCount = Boolean(group && groups && !groups.every((candidate) => candidate.items.length === 0));
     const pageHref = (target: number) => {
         const next = new URLSearchParams(params);
         next.set("page", String(target));
@@ -176,126 +181,137 @@ function Catalog({landing, resolveLanguageKey}: CatalogProps) {
     };
 
     return (
-        <section className="flex flex-col gap-6" aria-label={resolveLanguageKey("label")}>
-            {/* Each tab is a link (the address holds the kind); arrow keys move between them, Enter follows one. One kind needs no tabs. */}
-            {tabs.length > 1 ? (
-                <Tabs value={active?.kind ?? ALL} activationMode="manual">
-                    <TabsList ref={kindTabs} className="relative h-8 w-full min-w-0 max-w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:w-fit">
-                        {/* The chosen kind's highlight slides from tab to tab. */}
-                        <SlidingIndicator activeKey={active?.kind ?? ALL} className="rounded-md bg-background shadow-sm dark:border dark:border-input dark:bg-input/30" />
-                        {tabs.map(({kind, label}) => (
-                            <TabsTrigger
-                                key={kind}
-                                value={kind}
-                                asChild
-                                data-indicator-active={(active?.kind ?? ALL) === kind ? "" : undefined}
-                                className="flex-none px-3 data-active:bg-transparent group-data-[variant=default]/tabs-list:data-active:shadow-none dark:data-active:border-transparent dark:data-active:bg-transparent"
-                            >
-                                <Link to={kindHref(kind)}>{label}</Link>
-                            </TabsTrigger>
+        <section className="flex flex-col gap-10" aria-label={resolveLanguageKey("label")}>
+            {/* The tabs, the search and the tab's filters read as one block; the items keep their distance. */}
+            <div className="flex flex-col gap-3 empty:hidden">
+                {/* Each tab is a link (the address holds the kind); arrow keys move between them, Enter follows one. One kind needs no tabs. */}
+                {tabs.length > 1 ? (
+                    <Tabs value={active?.kind ?? ALL} activationMode="manual">
+                        <TabsList ref={kindTabs} className="relative h-8 w-full min-w-0 max-w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:w-fit">
+                            {/* The chosen kind's highlight slides from tab to tab. */}
+                            <SlidingIndicator activeKey={active?.kind ?? ALL} className="rounded-md bg-background shadow-sm dark:border dark:border-input dark:bg-input/30" />
+                            {tabs.map(({kind, label}) => (
+                                <TabsTrigger
+                                    key={kind}
+                                    value={kind}
+                                    asChild
+                                    data-indicator-active={(active?.kind ?? ALL) === kind ? "" : undefined}
+                                    className="flex-none px-3 data-active:bg-transparent group-data-[variant=default]/tabs-list:data-active:shadow-none dark:data-active:border-transparent dark:data-active:bg-transparent"
+                                >
+                                    <Link to={kindHref(kind)}>{label}</Link>
+                                </TabsTrigger>
+                            ))}
+                        </TabsList>
+                    </Tabs>
+                ) : null}
+                {searchBar}
+                {active ? (
+                    <Button type="button" variant="outline" className="self-start sm:hidden" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((open) => !open)}>
+                        <IconAdjustmentsHorizontal className="size-4" aria-hidden />
+                        {resolveLanguageKey("filtersButton")}
+                        {activeFilterCount ? ` (${activeFilterCount})` : ""}
+                    </Button>
+                ) : null}
+                {active ? (
+                    <div className={cn("flex-wrap items-end gap-3 rounded-2xl border bg-card p-4", filtersOpen ? "flex" : "hidden sm:flex")}>
+                        {active.Filters ? <active.Filters /> : null}
+                        {(["priceMin", "priceMax"] as const).map((key) => (
+                            <CatalogFilterField key={key} label={resolveLanguageKey(key)}>
+                                {(id) => <CatalogNumberInput id={id} value={params.get(key) ?? ""} onCommit={(value) => setParam(key, value)} />}
+                            </CatalogFilterField>
                         ))}
-                    </TabsList>
-                </Tabs>
-            ) : null}
-
-            {active?.Intro ? <SectionBaseProvider base={`/${active.path}`}><active.Intro /></SectionBaseProvider> : null}
-
-            {active ? (
-                <Button type="button" variant="outline" className="self-start sm:hidden" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((open) => !open)}>
-                    <IconAdjustmentsHorizontal className="size-4" aria-hidden />
-                    {resolveLanguageKey("filtersButton")}
-                    {activeFilterCount ? ` (${activeFilterCount})` : ""}
-                </Button>
-            ) : null}
-            {active ? (
-                <div className={cn("flex-wrap items-end gap-3 rounded-2xl border bg-card p-4", filtersOpen ? "flex" : "hidden sm:flex")}>
-                    {active.Filters ? <active.Filters /> : null}
-                    {(["priceMin", "priceMax"] as const).map((key) => (
-                        <CatalogFilterField key={key} label={resolveLanguageKey(key)}>
-                            {(id) => <CatalogNumberInput id={id} value={params.get(key) ?? ""} onCommit={(value) => setParam(key, value)} />}
+                        <CatalogFilterField label={resolveLanguageKey("sort")}>
+                            {(id) => (
+                                <Select value={form.sort ?? "newest"} onValueChange={(sort) => setParam("sort", sort === "newest" ? "" : sort)}>
+                                    <SelectTrigger id={id} className="w-full"><SelectValue /></SelectTrigger>
+                                    <SelectContent>
+                                        {PORTAL_SORTS.map((sort) => <SelectItem key={sort} value={sort}>{resolveLanguageKey(`sorts.${sort}`)}</SelectItem>)}
+                                    </SelectContent>
+                                </Select>
+                            )}
                         </CatalogFilterField>
-                    ))}
-                    <CatalogFilterField label={resolveLanguageKey("sort")}>
-                        {(id) => (
-                            <Select value={form.sort ?? "newest"} onValueChange={(sort) => setParam("sort", sort === "newest" ? "" : sort)}>
-                                <SelectTrigger id={id} className="w-full"><SelectValue /></SelectTrigger>
-                                <SelectContent>
-                                    {PORTAL_SORTS.map((sort) => <SelectItem key={sort} value={sort}>{resolveLanguageKey(`sorts.${sort}`)}</SelectItem>)}
-                                </SelectContent>
-                            </Select>
-                        )}
-                    </CatalogFilterField>
-                </div>
-            ) : null}
-
-            <div className="flex justify-end empty:hidden">
-                <SaveSearchButton params={search} resolveLanguageKey={resolveLanguageKey} />
+                    </div>
+                ) : null}
             </div>
 
-            {groups === undefined ? (
-                <CardGrid busyLabel={resolveLanguageKey("loading")}>
-                    {Array.from({length: 8}, (_, index) => (
-                        <div key={index} className="flex flex-col gap-3">
-                            <Skeleton className="aspect-[4/3] rounded-2xl" />
-                            <Skeleton className="h-4 w-3/4" />
-                            <Skeleton className="h-4 w-1/2" />
-                        </div>
-                    ))}
-                </CardGrid>
-            ) : !groups || groups.every((candidate) => candidate.items.length === 0) ? (
-                <Empty className="rounded-3xl bg-muted py-20">
-                    <EmptyHeader>
-                        <EmptyTitle className="font-display text-2xl font-bold">{resolveLanguageKey(!groups ? "failed" : narrowed ? "noResults" : "nothingYet")}</EmptyTitle>
-                        {groups ? <EmptyDescription>{resolveLanguageKey(narrowed ? "noResultsHint" : "nothingYetHint")}</EmptyDescription> : null}
-                    </EmptyHeader>
-                </Empty>
-            ) : group ? (
-                <div className={cn("flex flex-col gap-8 transition-opacity", refreshing && "opacity-50")} aria-busy={refreshing} aria-label={refreshing ? resolveLanguageKey("loading") : undefined}>
-                    <p className="text-sm text-muted-foreground">{resolveLanguageKey("results").replace("{count}", String(group.total))}</p>
-                    <CardGrid>{group.items.map((item, index) => <CatalogCard key={`${item.section}-${item.id}`} item={item} index={index} />)}</CardGrid>
-                    {pageCount > 1 ? (
-                        <Pagination>
-                            <PaginationContent>
-                                {page > 1 ? (
-                                    <PaginationItem>
-                                        <PaginationPrevious text={resolveLanguageKey("previous")} href={pageHref(page - 1)} onClick={goTo(page - 1)} />
-                                    </PaginationItem>
-                                ) : null}
-                                {Array.from({length: pageCount}, (_, index) => index + 1)
-                                    .filter((target) => Math.abs(target - page) <= 2 || target === 1 || target === pageCount)
-                                    .map((target) => (
-                                        <PaginationItem key={target}>
-                                            <PaginationLink isActive={target === page} href={pageHref(target)} onClick={goTo(target)}>{target}</PaginationLink>
-                                        </PaginationItem>
-                                    ))}
-                                {page < pageCount ? (
-                                    <PaginationItem>
-                                        <PaginationNext text={resolveLanguageKey("next")} href={pageHref(page + 1)} onClick={goTo(page + 1)} />
-                                    </PaginationItem>
-                                ) : null}
-                            </PaginationContent>
-                        </Pagination>
-                    ) : null}
-                </div>
-            ) : (
-                <div className={cn("flex flex-col gap-14 transition-opacity", refreshing && "opacity-50")} aria-busy={refreshing} aria-label={refreshing ? resolveLanguageKey("loading") : undefined}>
-                    {catalogs.map((catalog) => {
-                        const rail = groups.find((candidate) => candidate.kind === catalog.kind);
-                        if (!rail?.items.length) return null;
-                        return (
-                            <div key={catalog.kind} className="flex flex-col gap-5">
-                                <div className="flex items-baseline justify-between gap-4">
-                                    <h2 className="font-display text-2xl font-bold tracking-tight"><PortalKindName kind={catalog.kind} /></h2>
-                                    <Button asChild variant="link" className="h-auto p-0">
-                                        <Link to={kindHref(catalog.kind)}>{resolveLanguageKey("seeAll").replace("{count}", String(rail.total))}</Link>
-                                    </Button>
-                                </div>
-                                <CardGrid>{rail.items.map((item, index) => <CatalogCard key={`${item.section}-${item.id}`} item={item} index={index} />)}</CardGrid>
+            {active?.Intro ? <SectionBaseProvider base={`/${active.path}`}><active.Intro /></SectionBaseProvider> : null}
+            {showcase}
+
+            <div className="flex flex-col gap-4">
+                {/* One kind's results carry the save button on their count's row; everything else gets it on its own. */}
+                {showsCount ? null : (
+                    <div className="flex justify-end empty:hidden">
+                        <SaveSearchButton params={search} resolveLanguageKey={resolveLanguageKey} />
+                    </div>
+                )}
+                {groups === undefined ? (
+                    <CardGrid busyLabel={resolveLanguageKey("loading")}>
+                        {Array.from({length: 8}, (_, index) => (
+                            <div key={index} className="flex flex-col gap-3">
+                                <Skeleton className="aspect-[4/3] rounded-2xl" />
+                                <Skeleton className="h-4 w-3/4" />
+                                <Skeleton className="h-4 w-1/2" />
                             </div>
-                        );
-                    })}
-                </div>
-            )}
+                        ))}
+                    </CardGrid>
+                ) : !groups || groups.every((candidate) => candidate.items.length === 0) ? (
+                    <Empty className="rounded-3xl bg-muted py-20">
+                        <EmptyHeader>
+                            <EmptyTitle className="font-display text-2xl font-bold">{resolveLanguageKey(!groups ? "failed" : narrowed ? "noResults" : "nothingYet")}</EmptyTitle>
+                            {groups ? <EmptyDescription>{resolveLanguageKey(narrowed ? "noResultsHint" : "nothingYetHint")}</EmptyDescription> : null}
+                        </EmptyHeader>
+                    </Empty>
+                ) : group ? (
+                    <div className={cn("flex flex-col gap-8 transition-opacity", refreshing && "opacity-50")} aria-busy={refreshing} aria-label={refreshing ? resolveLanguageKey("loading") : undefined}>
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <p className="text-sm text-muted-foreground">{resolveLanguageKey("results").replace("{count}", String(group.total))}</p>
+                            <SaveSearchButton params={search} resolveLanguageKey={resolveLanguageKey} />
+                        </div>
+                        <CardGrid>{group.items.map((item, index) => <CatalogCard key={`${item.section}-${item.id}`} item={item} index={index} />)}</CardGrid>
+                        {pageCount > 1 ? (
+                            <Pagination>
+                                <PaginationContent>
+                                    {page > 1 ? (
+                                        <PaginationItem>
+                                            <PaginationPrevious text={resolveLanguageKey("previous")} href={pageHref(page - 1)} onClick={goTo(page - 1)} />
+                                        </PaginationItem>
+                                    ) : null}
+                                    {Array.from({length: pageCount}, (_, index) => index + 1)
+                                        .filter((target) => Math.abs(target - page) <= 2 || target === 1 || target === pageCount)
+                                        .map((target) => (
+                                            <PaginationItem key={target}>
+                                                <PaginationLink isActive={target === page} href={pageHref(target)} onClick={goTo(target)}>{target}</PaginationLink>
+                                            </PaginationItem>
+                                        ))}
+                                    {page < pageCount ? (
+                                        <PaginationItem>
+                                            <PaginationNext text={resolveLanguageKey("next")} href={pageHref(page + 1)} onClick={goTo(page + 1)} />
+                                        </PaginationItem>
+                                    ) : null}
+                                </PaginationContent>
+                            </Pagination>
+                        ) : null}
+                    </div>
+                ) : (
+                    <div className={cn("flex flex-col gap-14 transition-opacity", refreshing && "opacity-50")} aria-busy={refreshing} aria-label={refreshing ? resolveLanguageKey("loading") : undefined}>
+                        {catalogs.map((catalog) => {
+                            const rail = groups.find((candidate) => candidate.kind === catalog.kind);
+                            if (!rail?.items.length) return null;
+                            return (
+                                <div key={catalog.kind} className="flex flex-col gap-5">
+                                    <div className="flex items-baseline justify-between gap-4">
+                                        <h2 className="font-display text-2xl font-bold tracking-tight"><PortalKindName kind={catalog.kind} /></h2>
+                                        <Button asChild variant="link" className="h-auto p-0">
+                                            <Link to={kindHref(catalog.kind)}>{resolveLanguageKey("seeAll").replace("{count}", String(rail.total))}</Link>
+                                        </Button>
+                                    </div>
+                                    <CardGrid>{rail.items.map((item, index) => <CatalogCard key={`${item.section}-${item.id}`} item={item} index={index} />)}</CardGrid>
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
+            </div>
         </section>
     );
 }
